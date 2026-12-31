@@ -1,4 +1,4 @@
-"""mojo-yaml: YAML file parser for Mojo.
+"""Mojo-yaml: YAML file parser for Mojo.
 
 Lite YAML parser supporting block-style mappings and sequences.
 

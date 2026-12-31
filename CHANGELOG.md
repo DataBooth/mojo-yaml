@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Overview
+Mojo **1.3.0** and first **Mojo Forge** release (aligned with mojo-toml / mojo-ini / mojo-dotenv).
+
+### Changed
+- Mojo `>=1.3.0,<1.4.0`; `YamlValue.box_value` uses Layout/`Allocation.unsafe_leak()`.
+- Package version **0.10.0**.
+
+### Added
+- Forge packaging (import `yaml`, source format), `publish-forge.yml`, `publish_local.sh`.
+
+
+
 ### Changed
 - Migrated workspace/runtime dependencies and recipe compiler pins to Mojo `1.0.0`.
 - Updated source/tests/examples/packaging from legacy `fn` syntax and older imports to Mojo 1.0-compatible forms (`def`, `std.pathlib`, `std.math`, `std.python`).
