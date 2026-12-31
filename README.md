@@ -10,7 +10,7 @@
 
 Parse YAML configuration files in native Mojo with zero Python dependencies.
 
-## Status: ✅ v0.1.0 Lite - Functional (Reader Only)
+## Status: ✅ YAML Lite reader · Forge package `0.10.0` (Mojo 1.3)
 
 This is a **working YAML Lite parser** covering ~80% of common YAML patterns.
 
@@ -103,11 +103,22 @@ cp -r mojo-yaml/src/yaml your-project/lib/yaml
 mojo -I your-project/lib your_app.mojo
 ```
 
-### Option 3: Pixi (Future)
+### Option 3: pixi / Mojo Forge (recommended)
+
+```toml
+channels = [
+  "https://conda.modular.com/max",
+  "conda-forge",
+  "https://forge.mojolang.org",  # last on purpose
+]
+```
 
 ```bash
-pixi add modular-community::mojo-yaml  # After publication to modular-community
+pixi add mojo-yaml
+# from yaml import parse
 ```
+
+Requires Mojo `>=1.3.0,<1.4.0`. Package: [mojo-yaml on Forge](https://prefix.dev/channels/mojo-forge/packages/mojo-yaml).
 
 ## Usage
 
@@ -238,6 +249,31 @@ pixi run benchmark-all      # Run both and compare
 
 Detailed reports are saved to `benchmarks/reports/` after running benchmarks.
 
+## Roadmap
+
+**Shipped baseline — package line `0.10.0` (Mojo 1.3 + Mojo Forge):** install with `pixi add mojo-yaml` from [`https://forge.mojolang.org`](https://forge.mojolang.org) (list the Forge channel **last**). Import as `yaml`.
+- Scope today: **YAML Lite** reader (~common configs); see [COMPATIBILITY.md](docs/COMPATIBILITY.md).
+- Packaging notes: [ROADMAP.md](ROADMAP.md).
+
+### Near term
+- Clarify and keep **COMPATIBILITY.md** honest as the supported subset.
+- Harden quoting / scalar edge cases that show up in real configs.
+- Track Mojo ownership changes that affect Layout / boxing in the value tree.
+
+### Later
+- Selected YAML 1.1/1.2 features by demand (e.g. flow style, empty values) without pretending full-spec parity.
+- Optional **writer** (`to_yaml`) once read-path stability is boring.
+- Anchors/aliases and multi-document only if there is a clear user need (high complexity).
+
+### Interop & perf
+- Keep pyyaml benchmark comparisons in `benchmarks/` as a regression signal, not a full-spec claim.
+
+### Maintenance (shared family practice)
+- Keep Mojo `>=1.3.0,<1.4.0` and Pixi **≥ 0.87** for local/CI Forge builds (build-api v7).
+- Prefer `actions/checkout@v5` in GitHub workflows.
+- Release ritual: merge packaging to default branch → bind trusted publisher to `publish-forge.yml` → tag **only** from `origin/main` (tag must match `workspace.version`).
+- After each tag, smoke-test a **live** Forge install (not only `file://`).
+- Dual-publish to modular-community only if existing consumers still need it; Forge is the primary channel.
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md) - Version history and changes
@@ -270,9 +306,4 @@ Apache 2.0 License - see [LICENSE](LICENSE) file for details
 Open source project with initial development sponsored by [DataBooth](https://github.com/databooth) 🔥
 
 
-## Install from Mojo Forge
 
-```bash
-pixi add mojo-yaml
-# from yaml import parse
-```
