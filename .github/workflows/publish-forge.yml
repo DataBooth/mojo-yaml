@@ -67,8 +67,8 @@ jobs:
 
           def main() raises:
               var data = parse("name: mojo-yaml\nversion: ok\n")
-              print(data["name"].as_string())
-              print(data["version"].as_string())
+              print(data.get("name").as_string())
+              print(data.get("version").as_string())
           EOF
           cd "$project"
           pixi run mojo run main.mojo | tee output.txt

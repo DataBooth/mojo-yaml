@@ -20,8 +20,8 @@ from yaml import parse
 
 def main() raises:
     var data = parse("name: mojo-yaml\nversion: \"0.10.0\"\n")
-    print(data["name"].as_string())
-    print(data["version"].as_string())
+    print(data.get("name").as_string())
+    print(data.get("version").as_string())
 MOJO
 (cd "${PROJECT}" && pixi install && pixi run mojo run main.mojo)
 echo OK
