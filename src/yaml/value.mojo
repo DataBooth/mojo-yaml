@@ -6,7 +6,7 @@ for Mojo 1.0 compatibility.
 """
 
 from std.collections import Dict, List
-from std.memory import alloc
+from std.memory import alloc, Layout
 
 
 struct YamlValueType:
@@ -35,10 +35,14 @@ struct YamlValue(Copyable, Movable):
 
     @staticmethod
     def box_value(var value: YamlValue) -> Self.ValuePointer:
-        """Allocate a boxed YamlValue for recursive storage."""
-        var ptr = alloc[YamlValue](1)
-        ptr.unsafe_write(value^)
-        return ptr
+        """Allocate a boxed YamlValue for recursive storage.
+
+        Mojo 1.3: alloc takes Layout and returns Allocation; leak to own
+        a MutUntrackedOrigin pointer freed in __deinit__.
+        """
+        var allocation = alloc[YamlValue](Layout[YamlValue](length=1))
+        allocation.unsafe_ptr().unsafe_write(value^)
+        return allocation^.unsafe_leak()
 
     @staticmethod
     def clone_boxed_value(value_ptr: Self.ValuePointer) -> Self.ValuePointer:

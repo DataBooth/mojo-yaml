@@ -30,3 +30,6 @@ Thumbs.db
 # Pixi
 .pixi/
 output/
+
+.tmp-forge-channel/
+.tmp-consumer/

@@ -268,3 +268,11 @@ Apache 2.0 License - see [LICENSE](LICENSE) file for details
 ---
 
 Open source project with initial development sponsored by [DataBooth](https://github.com/databooth) 🔥
+
+
+## Install from Mojo Forge
+
+```bash
+pixi add mojo-yaml
+# from yaml import parse
+```

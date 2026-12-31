@@ -18,7 +18,7 @@ def test_inline_list_mapping_debug() raises:
     print("Token stream:")
     for i in range(len(tokens)):
         var tok = tokens[i].copy()
-        var _ = String("")
+        var kind_str = "OTHER"
 
         if tok.kind == TokenKind.DASH():
             kind_str = "DASH"
@@ -36,8 +36,6 @@ def test_inline_list_mapping_debug() raises:
             kind_str = "INTEGER"
         elif tok.kind == TokenKind.EOF():
             kind_str = "EOF"
-        else:
-            kind_str = "OTHER"
 
         print(i, ":", kind_str, "  value:", repr(tok.value), "  pos:", tok.pos.line, ":", tok.pos.column)
 
